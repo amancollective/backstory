@@ -1,0 +1,29 @@
+# Lets "Deploy to Render" set up Backstory in a few clicks. Your briefs and settings are kept
+# on a disk, which needs one of Render's paid plans.
+services:
+  - type: web
+    name: backstory
+    runtime: node
+    plan: starter
+    buildCommand: echo "Nothing to build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: backstory-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: BACKSTORY_PASSWORD
+        generateValue: true
+      - key: BACKSTORY_SECRET
+        generateValue: true
+      - key: BACKSTORY_DATA_DIR
+        value: /var/data
+      - key: BACKSTORY_TRUST_PROXY
+        value: "1"
+      - key: BACKSTORY_AI_KEY
+        sync: false
+      - key: BACKSTORY_SEARCH_KEY
+        sync: false

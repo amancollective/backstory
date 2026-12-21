@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#EEF2FF">
+<title>Backstory</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden>Demo with a made-up calendar, people and companies. Nothing is looked up or sent anywhere, and changes stay in this tab. <a href="../">About Backstory</a></div>
+
+<section id="login" class="login" hidden>
+  <img src="../logo.svg" alt="Backstory" width="220" height="58">
+  <form id="login-form">
+    <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="error" id="login-error" role="alert"></p>
+  </form>
+</section>
+
+<div id="shell" class="shell" hidden>
+  <nav class="side" aria-label="Main">
+    <a class="brand" href="#/"><img src="../logo.svg" alt="Backstory" width="160" height="42"></a>
+    <a href="#/" data-nav="meetings">Meetings</a>
+    <a href="#/new" data-nav="new">Add a meeting</a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+    <p class="care">Briefs come from public sources and are written by AI. Check anything important before you rely on it.</p>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<p class="toast" id="toast" role="status" hidden></p>
+<script src="../shared/engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
